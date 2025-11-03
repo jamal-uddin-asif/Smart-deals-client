@@ -1,0 +1,14 @@
+@import "tailwindcss";
+@plugin "daisyui" {
+  themes: light;
+}
+@plugin "daisyui/theme" {
+  name: "light";
+  default: true;
+  --color-primary: blue;
+  --color-secondary: teal;
+}
+/* 
+.my-btn {
+  @apply bg-linear-to-br from[#632EE3] to[#9F62F2] hover:opacity-90;
+} */
