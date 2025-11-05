@@ -11,7 +11,7 @@ const Home = () => {
       <h1>Home page</h1>
       <div>
         <Suspense fallback={<p>Loading...</p>}>
-          <RecentProducts recentProductsPromise={recentProductsPromise}></RecentProducts>
+          <RecentProducts recentProductsPromise={recentProductsPromise} ></RecentProducts>
         </Suspense>
       </div>
     </div>

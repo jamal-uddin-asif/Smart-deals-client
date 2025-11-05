@@ -8,6 +8,11 @@
   --color-primary: blue;
   --color-secondary: teal;
 }
+a.active{
+  color: blue;
+  font-size: medium;
+  font-weight: 700;
+}
 /* 
 .my-btn {
   @apply bg-linear-to-br from[#632EE3] to[#9F62F2] hover:opacity-90;

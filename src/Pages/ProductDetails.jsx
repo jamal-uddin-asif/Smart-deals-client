@@ -2,20 +2,37 @@ import React, { useContext, useEffect, useRef, useState } from "react";
 import { useLoaderData } from "react-router";
 import { AuthContext } from "../Context/AuthContext";
 import Swal from "sweetalert2";
+import axios from "axios";
 
 const ProductDetails = () => {
   const { user } = useContext(AuthContext);
   const product = useLoaderData();
+  // console.log(product)
   const modulRef = useRef(null);
   const [bidsProduct, setBidsProducts] = useState(null);
-  console.log(product);
-  console.log(bidsProduct);
+  // console.log(product);
+  // console.log(bidsProduct);
 
   useEffect(() => {
-    fetch(`http://localhost:3000/products/bids/${product._id}`)
-      .then((res) => res.json())
-      .then((data) => setBidsProducts(data));
+   
+      axios.get(`http://localhost:3000/products/bids/${product._id}`)
+      .then(data=>{
+        // console.log('after axiso get', data)
+        setBidsProducts(data.data)
+
+      })
   }, [product._id]);
+
+
+  // useEffect(() => {
+  //   fetch(`http://localhost:3000/products/bids/${product._id}`,{
+  //     headers:{
+  //       authorization: `Bearer ${user.accessToken}`
+  //     }
+  //   })
+  //     .then((res) => res.json())
+  //     .then((data) => setBidsProducts(data));
+  // }, [product._id, user]);
 
   const handleShowModule = () => {
     modulRef.current.showModal();
@@ -65,6 +82,9 @@ const ProductDetails = () => {
   return (
     <div className="max-w-11/12 mx-auto">
       {/* details left  */}
+      <div>
+        <img src={product.image } alt="" />
+      </div>
       <div>
         <h1 className="text-3xl">{product.title}</h1>
       </div>

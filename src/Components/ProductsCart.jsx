@@ -2,15 +2,15 @@ import React from "react";
 import { Link } from "react-router";
 
 const ProductsCart = ({ product }) => {
-  const {_id, title, price_min, price_max,  } = product;
+  const {_id, title, price_min, price_max,  image} = product;
 
   return (
-    <div className="card bg-base-100 w-96 shadow-sm">
-      <figure className="px-4 pt-4">
+    <div className="card bg-base-100  shadow-sm">
+      <figure className="">
         <img
-          src="https://img.daisyui.com/images/stock/photo-1606107557195-0e29a4b5b4aa.webp"
+          src={image}
           alt="Shoes"
-          className="rounded-xl"
+          className="rounded-xl h-[150px] w-11/12 mx-auto"
         />
       </figure>
       <div className="card-body  ">

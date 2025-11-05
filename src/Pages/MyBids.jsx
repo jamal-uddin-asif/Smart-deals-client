@@ -1,19 +1,35 @@
 import React, { useContext, useEffect, useState } from "react";
 import { AuthContext } from "../Context/AuthContext";
 import Swal from "sweetalert2";
+import useAxiosSecure from "../Hooks/useAxiosSecure";
 
 const MyBids = () => {
-  const { user } = useContext(AuthContext);
   const [bids, setBids] = useState([]);
-  console.log(bids);
+  const { user } = useContext(AuthContext);
+  const axiosSecure = useAxiosSecure()
 
-  useEffect(() => {
-    if (user?.email) {
-      fetch(`http://localhost:3000/bids?email=${user?.email}`)
-        .then((res) => res.json())
-        .then((data) => setBids(data));
+
+  // useEffect(() => {
+  //   if (user?.email) {
+  //     fetch(`http://localhost:3000/bids?email=${user?.email}`,{
+  //       headers:{
+  //         authorization: `Bearer ${localStorage.getItem('token')}`
+  //       }
+  //     })
+  //       .then((res) => res.json())
+  //       .then((data) => setBids(data));
+  //   }
+  // }, [user]);
+
+  useEffect(()=>{
+    if(user.email){
+      axiosSecure.get(`/bids?email=${user.email}`)
+      .then(data=>{
+        setBids(data.data)
+      })
     }
-  }, [user?.email]);
+  },[axiosSecure, user])
+
 
   const handleRemoveBid = (id) => {
     Swal.fire({

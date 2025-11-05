@@ -1,7 +1,7 @@
 import React, { use } from 'react';
 import ProductsCart from './ProductsCart';
 
-const RecentProducts = ({recentProductsPromise}) => {
+const RecentProducts = ({recentProductsPromise, }) => {
     const latestProducts = use(recentProductsPromise) 
     console.log(latestProducts)
     return (
